@@ -1,0 +1,8 @@
+Start address: 0. Expected committed PC order: 0, 4, 5, 1, 2, 3.
+CALL sets R1 to 1. NOR gives R2=65535. RET resumes at address 1.
+The LOAD may compute its address while the older STORE is in flight, but
+may not read address 12 before the STORE has committed.
+At completion R0..R7 = 0, 1, 65535, 65535, 0, 0, 0, 0.
+Memory[12]=65535. Six committed instructions, one committed BEQ, and
+one misprediction (100%). Wrong-path function instructions may appear
+in the timing table after the final BEQ, with no commit cycle.

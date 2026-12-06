@@ -1,0 +1,21 @@
+Start address: 0. Trace covers initialization and the first loop iteration.
+Assumptions: resources released at commit/write are reusable next cycle;
+a branch flush at commit cancels the younger instructions before other stages.
+ID  PC  Instruction          Issue  Start  Finish  Write  Commit
+ 0   0  LOAD R3, 0(R0)          1      2       5      6       7
+ 1   1  LOAD R4, 1(R0)          2      3       6      7       8
+ 2   2  LOAD R5, 2(R0)          7      8      11     12      13
+ 3   3  ADD R2, R0, R0          8      9      10     11      14
+ 4   4  BEQ R4, R0, 5           9     10      10     13      15
+ 5   5  LOAD R6, 0(R5)         10     13      16     17      18
+ 6   6  ADD R2, R2, R6          11     18      19     20      21
+ 7   7  ADD R5, R5, R3          12     13      14     15      22
+ 8   8  SUB R4, R4, R3          16     17      18     19      23
+ 9   9  BEQ R0, R0, -6          17     18      18     21      24
+10  10  STORE R2, 3(R0)         18     21      22     23     -- (flushed)
+
+After cycle 24, R2=2, R4=4, R5=11, and the PC redirects to 4.
+Memory address 3 is still untouched. The next BEQ issues at cycle 25.
+At completion memory[3]=30, R2=30, R4=0, R5=15, and R6=10.
+Expected 36 commits, 11 committed BEQs and 6 mispredictions (54.55%).
+The five back edges and the final forward exit are all taken.

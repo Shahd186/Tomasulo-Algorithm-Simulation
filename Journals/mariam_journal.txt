@@ -1,0 +1,8 @@
+Member B activity record
+December 6, 2026 — Codex-assisted work initiated by Member B.
+Drafted and implemented the input parser, the scripted branch fixture, and
+the Tkinter GUI. Created three program/data pairs and hand-derived expected
+traces. Exercised the GUI in a Tk window, including branch flush, step back,
+run limits, reset, and final metrics. Captured the illustrated demo guide.
+Member B: add your own review, test runs, explanations and integration entries
+as you complete them.
